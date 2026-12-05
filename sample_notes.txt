@@ -1,0 +1,45 @@
+Machine Learning Model Evaluation & Classification Metrics
+
+1. Why Model Evaluation Matters
+
+Model evaluation is the process of measuring how well a trained machine learning model performs on data it has never seen before. A model that scores perfectly on its training data can still fail badly in the real world, so evaluation tells us whether the model can generalize. Generalization is the ability of a model to make accurate predictions on new, unseen data. Without careful evaluation, a team may deploy a model that looks impressive in a notebook but causes costly mistakes in production.
+
+2. Training, Validation and Test Sets
+
+The training set is the portion of the data used to fit the parameters of a model. The validation set is a separate portion used to tune hyperparameters and compare different models during development. The test set is held back until the very end and is used only once to estimate how the final model will perform in the real world. Data leakage happens when information from the validation set or test set accidentally influences training, which makes the evaluation results unrealistically optimistic. A common split is 70 percent for training, 15 percent for validation, and 15 percent for testing.
+
+3. Overfitting and Underfitting
+
+Overfitting occurs when a model memorizes noise and small details of the training data instead of learning the general pattern, so it performs well on training data but poorly on test data. Underfitting occurs when a model is too simple to capture the structure of the data, so it performs poorly on both training and test data. The bias-variance tradeoff describes the balance between these two problems: high bias leads to underfitting, while high variance leads to overfitting. Regularization, early stopping, and collecting more data are common ways to reduce overfitting.
+
+4. The Confusion Matrix
+
+A confusion matrix is a table that summarizes the predictions of a classification model by comparing predicted labels with actual labels. For a binary problem it contains four counts. A true positive is a case where the model predicts positive and the actual label is positive. A true negative is a case where the model predicts negative and the actual label is negative. A false positive is a case where the model predicts positive but the actual label is negative, which is also called a Type I error. A false negative is a case where the model predicts negative but the actual label is positive, which is also called a Type II error. Every classification metric in these notes is calculated from the four counts of the confusion matrix.
+
+5. Accuracy
+
+Accuracy is the proportion of all predictions that are correct, calculated as true positives plus true negatives divided by the total number of predictions. Accuracy is easy to understand, but it can be misleading when the classes are imbalanced. For example, a fraud detection model that always predicts "not fraud" can reach 99 percent accuracy when only 1 percent of transactions are fraudulent, yet it never catches a single fraud case.
+
+6. Precision and Recall
+
+Precision is the proportion of positive predictions that are actually positive, calculated as true positives divided by true positives plus false positives. Precision answers the question: when the model says positive, how often is it right? Recall is the proportion of actual positive cases that the model correctly identifies, calculated as true positives divided by true positives plus false negatives. Recall, also called sensitivity, answers the question: of all the real positive cases, how many did the model find? Precision and recall usually pull in opposite directions, which is known as the precision-recall tradeoff. Raising the classification threshold tends to increase precision but lower recall, while lowering the threshold does the opposite. Spam filters usually favor precision because blocking a real email is costly, whereas cancer screening favors recall because missing a sick patient is far worse than a false alarm.
+
+7. F1-Score
+
+The F1-score is the harmonic mean of precision and recall, calculated as two times precision times recall divided by the sum of precision and recall. The F1-score is useful when a single number is needed to balance precision and recall, especially on imbalanced datasets. Because the harmonic mean punishes extreme values, a model with high precision but very low recall will receive a low F1-score. Macro averaging computes the F1-score for each class and then takes the simple average, while weighted averaging takes the average according to the number of samples in each class.
+
+8. ROC Curve and AUC
+
+The ROC curve plots the true positive rate against the false positive rate at every possible classification threshold. The false positive rate is the proportion of actual negative cases that the model incorrectly labels as positive. AUC, the area under the ROC curve, summarizes the whole curve in a single number between 0 and 1. An AUC of 0.5 means the model is no better than random guessing, while an AUC of 1.0 means perfect separation of the two classes. ROC-AUC is threshold independent, which makes it useful for comparing models. When the positive class is rare, the precision-recall curve is often more informative than the ROC curve.
+
+9. Class Imbalance
+
+Class imbalance is a situation in which one class has far more examples than another, such as in fraud detection or rare disease diagnosis. Imbalanced data can make accuracy unreliable and can bias a model toward the majority class. Common remedies include resampling, class weights, and collecting more minority samples. Oversampling duplicates or synthesizes minority examples, while undersampling removes some majority examples. SMOTE is a popular oversampling technique that creates synthetic minority samples by interpolating between existing neighbors.
+
+10. Cross-Validation
+
+Cross-validation is a resampling technique that estimates model performance more reliably than a single train-test split. In k-fold cross-validation the data is divided into k equal folds, and the model is trained k times, each time using a different fold for validation and the remaining folds for training. The final score is the average of the k results, which reduces the effect of a lucky or unlucky split. Stratified k-fold cross-validation keeps the class proportions the same in every fold, which is important for imbalanced datasets.
+
+11. Choosing the Right Metric
+
+No single metric is best for every problem. The right metric depends on the cost of each type of error in the real world. Use accuracy only when classes are balanced and errors cost about the same. Use recall when false negatives are dangerous, use precision when false positives are expensive, and use the F1-score or AUC when a balanced summary is needed. A strong evaluation report always states the metric chosen, the reason for choosing it, and the results on a held-out test set.
