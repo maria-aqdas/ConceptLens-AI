@@ -1,5 +1,5 @@
 # 🎓 ConceptLens AI
-### Turn Your Study Material into an Interactive Learning Experience
+### Turn Your Study Material into an Interactive Learning Experience            
 
 <p align="center">
   <strong>Study Smarter. Practice Better. Prepare with Confidence.</strong>
