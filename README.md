@@ -4,7 +4,7 @@
 <p align="center">                   
   <strong>Study Smarter. Practice Better. Prepare with Confidence.</strong>
 </p>
-
+                          
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white" />
