@@ -211,15 +211,13 @@ ConceptLens AI takes a different approach.
 
 ---
 
-## 🏆 Hackathon Project
+## 🌟 Project Motivation & Impact
 
-Built for **Build Your First AI App 2026**.
-
-ConceptLens AI explores how practical NLP techniques can make studying more interactive, accessible, and engaging without relying on expensive external AI services.
+ConceptLens AI explores how practical, offline NLP techniques can make studying more interactive, accessible, and engaging without relying on expensive external AI services or API keys.
 
 The goal is simple:
 
-**Help students move beyond passive reading and become active participants in their own learning.**
+*Help students move beyond passive reading and become active participants in their own learning.*
 
 ---
 
